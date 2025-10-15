@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ro'yxatdan O'tish - Registration</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            width: 100%;
+            max-width: 900px;
+            display: flex;
+            min-height: 600px;
+        }
+
+        .form-section {
+            flex: 1;
+            padding: 60px 50px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .welcome-section {
+            flex: 1;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 60px 50px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        .welcome-section h1 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            font-weight: 300;
+        }
+
+        .welcome-section p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            line-height: 1.6;
+        }
+
+        .form-title {
+            font-size: 2rem;
+            color: #333;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .form-subtitle {
+            color: #666;
+            margin-bottom: 40px;
+            font-size: 1rem;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+            position: relative;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 15px 20px;
+            border: 2px solid #e1e5e9;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            background: #f8f9fa;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #667eea;
+            background: white;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .form-group input.error {
+            border-color: #e74c3c;
+            background: #fdf2f2;
+        }
+
+        .form-group input.success {
+            border-color: #27ae60;
+            background: #f2fdf5;
+        }
+
+        .error-message {
+            color: #e74c3c;
+            font-size: 0.8rem;
+            margin-top: 5px;
+            display: none;
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .checkbox-group input[type="checkbox"] {
+            width: auto;
+            margin-right: 10px;
+            transform: scale(1.2);
+        }
+
+        .checkbox-group label {
+            margin-bottom: 0;
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.3);
+        }
+
+        .submit-btn:active {
+            transform: translateY(0);
+        }
+
+        .login-link {
+            text-align: center;
+            margin-top: 30px;
+            color: #666;
+        }
+
+        .login-link a {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .login-link a:hover {
+            text-decoration: underline;
+        }
+
+        .password-strength {
+            margin-top: 5px;
+            height: 4px;
+            background: #e1e5e9;
+            border-radius: 2px;
+            overflow: hidden;
+        }
+
+        .password-strength-bar {
+            height: 100%;
+            transition: all 0.3s ease;
+            border-radius: 2px;
+        }
+
+        .strength-weak { background: #e74c3c; width: 25%; }
+        .strength-fair { background: #f39c12; width: 50%; }
+        .strength-good { background: #3498db; width: 75%; }
+        .strength-strong { background: #27ae60; width: 100%; }
+
+        @media (max-width: 768px) {
+            .container {
+                flex-direction: column;
+                max-width: 500px;
+            }
+            
+            .welcome-section {
+                padding: 40px 30px;
+            }
+            
+            .form-section {
+                padding: 40px 30px;
+            }
+            
+            .welcome-section h1 {
+                font-size: 2rem;
+            }
+        }
+
+        .loading {
+            display: none;
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .spinner {
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #667eea;
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .success-message {
+            background: #d4edda;
+            color: #155724;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            display: none;
+        }
+
+        .error-message-main {
+            background: #f8d7da;
+            color: #721c24;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="welcome-section">
+            <h1>Xush kelibsiz!</h1>
+            <p>Bizning platformamizga ro'yxatdan o'ting va barcha imkoniyatlardan foydalaning. Sizning ma'lumotlaringiz xavfsiz saqlanadi va faqat sizga tegishli bo'ladi.</p>
+        </div>
+        
+        <div class="form-section">
+            <h2 class="form-title">Ro'yxatdan O'tish</h2>
+            <p class="form-subtitle">Hisobingizni yarating</p>
+            
+            <div class="success-message" id="successMessage">
+                ✅ Muvaffaqiyatli ro'yxatdan o'tdingiz! Ma'lumotlaringiz saqlandi.
+            </div>
+            
+            <div class="error-message-main" id="errorMessage">
+                ❌ Xatolik yuz berdi. Iltimos, qaytadan urinib ko'ring.
+            </div>
+            
+            <form id="registrationForm">
+                <div class="form-group">
+                    <label for="firstName">Ism</label>
+                    <input type="text" id="firstName" name="firstName" required>
+                    <div class="error-message" id="firstNameError"></div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="lastName">Familiya</label>
+                    <input type="text" id="lastName" name="lastName" required>
+                    <div class="error-message" id="lastNameError"></div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="email">Email manzil</label>
+                    <input type="email" id="email" name="email" required>
+                    <div class="error-message" id="emailError"></div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="phone">Telefon raqami</label>
+                    <input type="tel" id="phone" name="phone" placeholder="+998 90 123 45 67" required>
+                    <div class="error-message" id="phoneError"></div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="password">Parol</label>
+                    <input type="password" id="password" name="password" required>
+                    <div class="password-strength">
+                        <div class="password-strength-bar" id="strengthBar"></div>
+                    </div>
+                    <div class="error-message" id="passwordError"></div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="confirmPassword">Parolni tasdiqlang</label>
+                    <input type="password" id="confirmPassword" name="confirmPassword" required>
+                    <div class="error-message" id="confirmPasswordError"></div>
+                </div>
+                
+                <div class="checkbox-group">
+                    <input type="checkbox" id="terms" name="terms" required>
+                    <label for="terms">Men <a href="#" style="color: #667eea;">foydalanish shartlari</a>ni qabul qilaman</label>
+                </div>
+                
+                <button type="submit" class="submit-btn">Ro'yxatdan O'tish</button>
+                
+                <div class="loading" id="loading">
+                    <div class="spinner"></div>
+                    <p>Ro'yxatdan o'tish jarayoni...</p>
+                </div>
+            </form>
+            
+            <div class="login-link">
+                <p>Allaqachon hisobingiz bormi? <a href="#">Kirish</a></p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Form validation and interaction
+        const form = document.getElementById('registrationForm');
+        const password = document.getElementById('password');
+        const confirmPassword = document.getElementById('confirmPassword');
+        const strengthBar = document.getElementById('strengthBar');
+        const loading = document.getElementById('loading');
+        const successMessage = document.getElementById('successMessage');
+        const errorMessage = document.getElementById('errorMessage');
+
+        // Password strength checker
+        password.addEventListener('input', function() {
+            const strength = checkPasswordStrength(this.value);
+            updatePasswordStrength(strength);
+        });
+
+        function checkPasswordStrength(password) {
+            let score = 0;
+            if (password.length >= 8) score++;
+            if (/[a-z]/.test(password)) score++;
+            if (/[A-Z]/.test(password)) score++;
+            if (/[0-9]/.test(password)) score++;
+            if (/[^A-Za-z0-9]/.test(password)) score++;
+            
+            return score;
+        }
+
+        function updatePasswordStrength(strength) {
+            strengthBar.className = 'password-strength-bar';
+            if (strength <= 1) {
+                strengthBar.classList.add('strength-weak');
+            } else if (strength <= 2) {
+                strengthBar.classList.add('strength-fair');
+            } else if (strength <= 3) {
+                strengthBar.classList.add('strength-good');
+            } else {
+                strengthBar.classList.add('strength-strong');
+            }
+        }
+
+        // Form validation
+        function validateField(field, validator, errorId) {
+            const value = field.value.trim();
+            const errorElement = document.getElementById(errorId);
+            const isValid = validator(value);
+            
+            if (!isValid) {
+                field.classList.add('error');
+                field.classList.remove('success');
+                errorElement.style.display = 'block';
+                return false;
+            } else {
+                field.classList.remove('error');
+                field.classList.add('success');
+                errorElement.style.display = 'none';
+                return true;
+            }
+        }
+
+        // Validators
+        const validators = {
+            firstName: (value) => value.length >= 2 && /^[a-zA-Zа-яА-Я\s]+$/.test(value),
+            lastName: (value) => value.length >= 2 && /^[a-zA-Zа-яА-Я\s]+$/.test(value),
+            email: (value) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value),
+            phone: (value) => /^\+998\s?\d{2}\s?\d{3}\s?\d{2}\s?\d{2}$/.test(value),
+            password: (value) => value.length >= 8 && /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)/.test(value),
+            confirmPassword: (value) => value === password.value
+        };
+
+        // Error messages
+        const errorMessages = {
+            firstName: 'Ism kamida 2 ta harfdan iborat bo\'lishi kerak',
+            lastName: 'Familiya kamida 2 ta harfdan iborat bo\'lishi kerak',
+            email: 'To\'g\'ri email manzil kiriting',
+            phone: 'Telefon raqamini +998 90 123 45 67 formatida kiriting',
+            password: 'Parol kamida 8 ta belgi, katta va kichik harf, raqam bo\'lishi kerak',
+            confirmPassword: 'Parollar mos kelmaydi'
+        };
+
+        // Add event listeners for real-time validation
+        Object.keys(validators).forEach(fieldName => {
+            const field = document.getElementById(fieldName);
+            const errorId = fieldName + 'Error';
+            
+            field.addEventListener('blur', function() {
+                validateField(field, validators[fieldName], errorId);
+            });
+            
+            field.addEventListener('input', function() {
+                if (field.classList.contains('error')) {
+                    validateField(field, validators[fieldName], errorId);
+                }
+            });
+        });
+
+        // Form submission
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Hide previous messages
+            successMessage.style.display = 'none';
+            errorMessage.style.display = 'none';
+            
+            let isFormValid = true;
+            
+            // Validate all fields
+            Object.keys(validators).forEach(fieldName => {
+                const field = document.getElementById(fieldName);
+                const errorId = fieldName + 'Error';
+                const isValid = validateField(field, validators[fieldName], errorId);
+                
+                if (!isValid) {
+                    isFormValid = false;
+                    document.getElementById(errorId).textContent = errorMessages[fieldName];
+                }
+            });
+            
+            // Check terms checkbox
+            const terms = document.getElementById('terms');
+            if (!terms.checked) {
+                alert('Foydalanish shartlarini qabul qilishingiz kerak');
+                return;
+            }
+            
+            if (isFormValid) {
+                // Show loading
+                loading.style.display = 'block';
+                form.style.display = 'none';
+                
+                // Collect form data
+                const formData = {
+                    firstName: document.getElementById('firstName').value.trim(),
+                    lastName: document.getElementById('lastName').value.trim(),
+                    email: document.getElementById('email').value.trim(),
+                    phone: document.getElementById('phone').value.trim(),
+                    password: document.getElementById('password').value
+                };
+                
+                // Send data to Netlify function (production) or local server (development)
+                const isLocalhost = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
+                const webhookUrl = isLocalhost ? 'http://localhost:5001/webhook' : '/.netlify/functions/webhook';
+                
+                fetch(webhookUrl, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(formData)
+                })
+                .then(response => response.json())
+                .then(data => {
+                    loading.style.display = 'none';
+                    form.style.display = 'block';
+                    
+                    if (data.success) {
+                        successMessage.style.display = 'block';
+                        form.reset();
+                        
+                        // Reset all field styles
+                        document.querySelectorAll('input').forEach(input => {
+                            input.classList.remove('success', 'error');
+                        });
+                        document.querySelectorAll('.error-message').forEach(error => {
+                            error.style.display = 'none';
+                        });
+                    } else {
+                        errorMessage.style.display = 'block';
+                        errorMessage.textContent = 'Xatolik: ' + (data.error || 'Noma\'lum xatolik');
+                    }
+                })
+                .catch(error => {
+                    loading.style.display = 'none';
+                    form.style.display = 'block';
+                    console.error('Xatolik:', error);
+                    errorMessage.style.display = 'block';
+                    errorMessage.textContent = 'Server bilan bog\'lanishda xatolik. Iltimos, qaytadan urinib ko\'ring.';
+                });
+            }
+        });
+
+        // Phone number formatting
+        document.getElementById('phone').addEventListener('input', function(e) {
+            let value = e.target.value.replace(/\D/g, '');
+            if (value.startsWith('998')) {
+                value = '+' + value;
+            } else if (value.startsWith('9')) {
+                value = '+998' + value;
+            } else if (!value.startsWith('+998')) {
+                value = '+998' + value;
+            }
+            
+            // Format: +998 90 123 45 67
+            if (value.length > 4) {
+                value = value.replace(/(\+\d{3})(\d{2})(\d{3})(\d{2})(\d{2})/, '$1 $2 $3 $4 $5');
+            }
+            
+            e.target.value = value;
+        });
+    </script>
+</body>
+</html>
